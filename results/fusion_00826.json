@@ -1,0 +1,31 @@
+{
+  "origin": [
+    0,
+    -224,
+    -224
+  ],
+  "shape": [
+    768,
+    1216,
+    1216
+  ],
+  "n_sources": 22,
+  "totals": {
+    "observed": 462848000,
+    "known_central": 116750582,
+    "surface_central": 14722591,
+    "known": 118344131,
+    "surface": 14413550,
+    "unknown_to_surface": 446387,
+    "unknown_to_background": 4084954,
+    "surface_to_unknown": 755428,
+    "background_to_unknown": 2182364,
+    "surface_to_background": 0,
+    "background_to_surface": 0,
+    "known_votes": 199682862,
+    "surface_votes": 27488140,
+    "conflicted": 1649217,
+    "multi_source": 53451545,
+    "unanimous_surface_multi": 7369262
+  }
+}

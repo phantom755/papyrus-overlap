@@ -1,0 +1,78 @@
+{
+  "anchors": 6100564,
+  "crops": 892,
+  "crops_in_shared_groups": 25,
+  "fold_comparison": {
+    "folds": 5,
+    "grouped": {
+      "affected_crops": 0,
+      "cross_fold_pairs": 0,
+      "disagreements_in_joint_known": 0,
+      "fg_union_pair_voxels": 0,
+      "joint_known_pair_voxels": 0,
+      "rich_exact_pair_voxels": 0
+    },
+    "individual": {
+      "affected_crops": 25,
+      "cross_fold_pairs": 66,
+      "disagreements_in_joint_known": 2349545,
+      "fg_union_pair_voxels": 15120135,
+      "joint_known_pair_voxels": 89012027,
+      "rich_exact_pair_voxels": 251519142
+    },
+    "seed": 42,
+    "sizes": [
+      179,
+      179,
+      178,
+      178,
+      178
+    ]
+  },
+  "fully_equal_overlaps": 9,
+  "non_identity_axes": 0,
+  "pair_totals": {
+    "a_fg_b_unknown": 493735,
+    "b_fg_a_unknown": 1791009,
+    "conflict": 3341978,
+    "distance_gt1": 10721,
+    "distance_gt2": 302,
+    "distance_gt2_interior": 215,
+    "fg_union": 21593877,
+    "joint_known": 126750941,
+    "rich_exact": 352344090
+  },
+  "pairs_rejected_after_voting": 0,
+  "pairs_verified": 90,
+  "poses_with_votes": 90,
+  "sizes_of_shared_groups": {
+    "sample_00826": 22,
+    "sample_00848": 3
+  },
+  "strict_cluster_sizes": [
+    104,
+    9,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "total_groups_including_singletons": 869,
+  "unique_strict_points": 134
+}
