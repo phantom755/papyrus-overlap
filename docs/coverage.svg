@@ -1,0 +1,67 @@
+<svg viewBox="0 0 1160 658" width="1160" height="658" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">Where overlapping crops add training data</title>
+<desc id="desc">The left chart shows training windows in the two joined volumes. The right shows additional labeled surface positions in each original crop. A position can appear in multiple crops.</desc>
+<rect x="0" y="0" width="1160" height="658" rx="15" fill="#f4f6f1"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="42" y="43" font-size="15" fill="#007561" font-weight="700" text-anchor="start">PAPYRUS OVERLAP    /    SURFACE TRAINING DATA</text>
+<text x="41" y="90" font-size="36" fill="#163937" font-weight="650" text-anchor="start">What can we learn by aligning 25 overlapping crops?</text>
+<text x="42" y="126" font-size="20" fill="#5c737c" font-weight="400" text-anchor="start">Two ways to use the same evidence on the public Vesuvius Challenge surface collection</text>
+<rect x="42" y="154" width="1076.00" height="1" fill="#cbd9ce"/>
+<rect x="580" y="185" width="1.00" height="357" fill="#cbd9ce"/>
+<text x="42" y="202" font-size="26" fill="#163937" font-weight="650" text-anchor="start">Larger fields of view</text>
+<text x="42" y="232" font-size="17" fill="#5c737c" font-weight="400" text-anchor="start">Eligible windows inside the two merged Zarr volumes</text>
+<text x="615" y="202" font-size="26" fill="#163937" font-weight="650" text-anchor="start">More labeled surface</text>
+<text x="615" y="232" font-size="17" fill="#5c737c" font-weight="400" text-anchor="start">New recto positions in six of the 25 source TIFFs</text>
+<rect x="43" y="260" width="16.00" height="16" fill="#007561"/>
+<text x="69" y="274" font-size="16" fill="#163937" font-weight="400" text-anchor="start">Spans crops</text>
+<rect x="236" y="260" width="16.00" height="16" fill="#c3e2d9"/>
+<text x="262" y="274" font-size="16" fill="#163937" font-weight="400" text-anchor="start">Fits in one crop</text>
+<rect x="616" y="260" width="16.00" height="16" fill="#007561"/>
+<text x="642" y="274" font-size="16" fill="#163937" font-weight="400" text-anchor="start">Two or more votes</text>
+<rect x="880" y="260" width="16.00" height="16" fill="#c3e2d9"/>
+<text x="906" y="274" font-size="16" fill="#163937" font-weight="400" text-anchor="start">One vote</text>
+<text x="43" y="327" font-size="20" fill="#163937" font-weight="650" text-anchor="start">128³</text>
+<rect x="117" y="306" width="365.00" height="26" fill="#c3e2d9"/>
+<rect x="117" y="306" width="0.00" height="26" fill="#007561"/>
+<text x="546" y="326" font-size="17" fill="#163937" font-weight="600" text-anchor="end">4,126</text>
+<text x="117" y="354" font-size="16" fill="#5c737c" font-weight="400" text-anchor="start">0 span crops (0%)</text>
+<text x="43" y="409" font-size="20" fill="#163937" font-weight="650" text-anchor="start">192³</text>
+<rect x="117" y="388" width="274.94" height="26" fill="#c3e2d9"/>
+<rect x="117" y="388" width="112.61" height="26" fill="#007561"/>
+<text x="546" y="408" font-size="17" fill="#163937" font-weight="600" text-anchor="end">3,108</text>
+<text x="117" y="436" font-size="16" fill="#5c737c" font-weight="400" text-anchor="start">1,273 span crops (41%)</text>
+<text x="43" y="491" font-size="20" fill="#163937" font-weight="650" text-anchor="start">256³</text>
+<rect x="117" y="470" width="145.79" height="26" fill="#c3e2d9"/>
+<rect x="117" y="470" width="107.31" height="26" fill="#007561"/>
+<text x="546" y="490" font-size="17" fill="#163937" font-weight="600" text-anchor="end">1,648</text>
+<text x="117" y="518" font-size="16" fill="#5c737c" font-weight="400" text-anchor="start">1,213 span crops (74%)</text>
+<text x="615" y="319" font-size="17" fill="#163937" font-weight="550" text-anchor="start">00826</text>
+<rect x="691" y="303" width="319.00" height="19" fill="#c3e2d9"/>
+<rect x="691" y="303" width="181.66" height="19" fill="#007561"/>
+<text x="1117" y="319" font-size="17" fill="#163937" font-weight="600" text-anchor="end">439,372</text>
+<text x="615" y="358" font-size="17" fill="#163937" font-weight="550" text-anchor="start">00841</text>
+<rect x="691" y="342" width="233.42" height="19" fill="#c3e2d9"/>
+<rect x="691" y="342" width="86.97" height="19" fill="#007561"/>
+<text x="1117" y="358" font-size="17" fill="#163937" font-weight="600" text-anchor="end">321,504</text>
+<text x="615" y="397" font-size="17" fill="#163937" font-weight="550" text-anchor="start">00848</text>
+<rect x="691" y="381" width="119.15" height="19" fill="#c3e2d9"/>
+<rect x="691" y="381" width="30.08" height="19" fill="#007561"/>
+<text x="1117" y="397" font-size="17" fill="#163937" font-weight="600" text-anchor="end">164,109</text>
+<text x="615" y="436" font-size="17" fill="#163937" font-weight="550" text-anchor="start">00842</text>
+<rect x="691" y="420" width="94.36" height="19" fill="#c3e2d9"/>
+<rect x="691" y="420" width="28.87" height="19" fill="#007561"/>
+<text x="1117" y="436" font-size="17" fill="#163937" font-weight="600" text-anchor="end">129,963</text>
+<text x="615" y="475" font-size="17" fill="#163937" font-weight="550" text-anchor="start">00840</text>
+<rect x="691" y="459" width="68.53" height="19" fill="#c3e2d9"/>
+<rect x="691" y="459" width="0.00" height="19" fill="#007561"/>
+<text x="1117" y="475" font-size="17" fill="#163937" font-weight="600" text-anchor="end">94,389</text>
+<text x="615" y="514" font-size="17" fill="#163937" font-weight="550" text-anchor="start">00846</text>
+<rect x="691" y="498" width="27.68" height="19" fill="#c3e2d9"/>
+<rect x="691" y="498" width="23.93" height="19" fill="#007561"/>
+<text x="1117" y="514" font-size="17" fill="#163937" font-weight="600" text-anchor="end">38,122</text>
+<rect x="42" y="550" width="1076.00" height="1" fill="#cbd9ce"/>
+<text x="42" y="586" font-size="18" fill="#163937" font-weight="600" text-anchor="start">Every window has complete CT coverage.</text>
+<text x="42" y="615" font-size="16" fill="#5c737c" font-weight="400" text-anchor="start">At least 25% of voxels have a label and 1% mark recto.</text>
+<text x="615" y="586" font-size="18" fill="#163937" font-weight="600" text-anchor="start">1,187,459 added surface positions (+3.56%)</text>
+<text x="615" y="615" font-size="16" fill="#5c737c" font-weight="400" text-anchor="start">Repeated views count separately. All known labels stay fixed.</text>
+</g></svg>
