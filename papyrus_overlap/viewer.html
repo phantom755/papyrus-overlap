@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Papyrus Overlap · Annotation review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3ee;color:#202c2c;font:15px/1.5 system-ui, sans-serif}
+main,header,footer{max-width:1500px;margin:auto;padding:20px 4vw}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #d8d6ce}
+h1{font:normal clamp(24px,2.6vw,44px)/1.2 Georgia,serif;margin:5px 0}
+h2{font:normal clamp(21px,2vw,30px)/1.3 Georgia,serif;margin:0 0 4px}
+.eyebrow{letter-spacing:1.7px;font-size:11px;color:#076456;text-transform:uppercase;font-weight:800}
+small,footer,.quiet{font-size:13px;color:#515e5c}
+section{margin:18px 0}
+.toolbar{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+label{font-size:14px;display:inline-flex;align-items:center;gap:6px}
+button,select{border:1px solid #b7c2b9;background:#fffefa;border-radius:6px;color:#22322f;font:inherit;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#106857}
+button:disabled{opacity:.4;cursor:default}
+select#cluster{min-width:12em}
+input{accent-color:#087865}
+input[type=range]{width:125px;cursor:pointer}
+.panel{background:#fbfaf7;padding:16px 20px;border:1px solid #dbddd6;border-radius:10px}
+#position{font:13px monospace;min-width:14em}
+#views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-bottom:10px}
+article{background:#132223;color:#faf9f5;padding:14px;border-radius:9px;overflow:hidden}
+h3{margin:0;font:600 14px monospace}
+article p{font:12px/1.6 monospace;margin:6px 0 0;color:#dee8e4}
+.meta{font-size:12px;color:#b9cbc4;margin:4px 0 10px}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair;aspect-ratio:1}
+.mark{position:relative}
+.mark:after,.mark:before{content:"";pointer-events:none;position:absolute;background:#9dedda99;display:var(--cross,block)}
+.mark:after{top:var(--h);left:0;width:100%;height:1px}
+.mark:before{left:var(--w);top:0;width:1px;height:100%}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:#3d4e4b}
+.legend i{width:10px;height:10px;display:inline-block;border-radius:2px;margin-right:6px}
+footer{border-top:1px solid #d8d6ce;padding-bottom:36px}
+@media(max-width:560px){header{align-items:start;flex-direction:column}.panel{padding:12px}.toolbar{gap:10px}}
+</style>
+<header>
+  <div><div class="eyebrow">Papyrus Overlap</div><h1 id="title">Annotation review</h1></div>
+  <div><b>Private CT excerpts</b><br><small>Local file · Keep off public sites</small></div>
+</header>
+<main>
+  <div class="toolbar">
+    <button id="prev" aria-label="Previous cluster">←</button>
+    <select id="cluster" aria-label="Select review cluster"></select>
+    <button id="next" aria-label="Next cluster">→</button>
+    <span class="quiet" id="total"></span>
+  </div>
+  <section>
+    <h2 id="headline"></h2>
+    <div id="explain" class="quiet"></div>
+  </section>
+  <section class="panel">
+    <div class="toolbar">
+      <label>Plane <select id="axis"><option value="0">XY</option><option value="1">XZ</option><option value="2">YZ</option></select></label>
+      <label>Slice <input type="range" id="slice" min="0"></label>
+      <output id="position"></output>
+      <button id="reset">Recenter</button>
+    </div>
+    <div class="toolbar" style="margin-top:14px">
+      <label>Overlay <input id="alpha" type="range" value="68" min="0" max="100"></label>
+      <label>Contrast <input id="contrast" type="range" min="1" max="5" step="0.2" value="2"></label>
+      <label><input type="checkbox" id="unknown"> Unknown labels</label>
+      <label><input type="checkbox" id="strict" checked> Review points</label>
+      <label><input type="checkbox" id="cross"> Crosshair</label>
+    </div>
+  </section>
+  <div id="views"></div>
+  <div class="legend">
+    <span><i style="background:#efa92c"></i>Surface</span>
+    <span><i style="background:#9f86d1"></i>Unknown</span>
+    <span><i style="background:#f2446f"></i><span id="pink">Strict disagreement</span></span>
+    <span><i style="background:#1e3236"></i>Outside crop</span>
+  </div>
+  <section class="quiet">Click any image to move the shared cursor. Use the slice slider or the up and down arrow keys to move through the scan. Toggle review points off to see the labels beneath them. Move Overlay to zero for raw CT. <span id="help">Each panel shows a separate observation at the same registered location.</span></section>
+</main>
+<footer id="foot">Coordinates are zero-based Z, Y, X. The group frame is defined by its first crop. Dark backgrounds and contrast controls are for inspection only. A disagreement calls for review. Neither annotation is designated as the correct one. This file cannot edit the source data.</footer>
+<script type="application/json" id="report">__LOCAL_REVIEW_DATA__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), settings=JSON.parse(el('report').textContent);
+const R=settings.radius, S=2*R+1, rows=settings.groups, chooser=el('cluster');
+const examples=settings.mode==='examples';
+if(examples){
+  document.title='Papyrus Overlap · Transferred surfaces';
+  el('title').textContent='Transferred surfaces';
+  el('pink').textContent='Added surface';
+  el('help').textContent='Each row shows the original mask, its augmented version and one contributing crop at the same position.';
+  el('foot').textContent='Coordinates use zero-based Z, Y, X. Each example centers on a new foreground voxel near the median of all additions in one crop. The example donor matches the central 7³ CT neighborhood. Other additions can come from different donors. Original files stay unchanged.';
+  el('strict').checked=false;
+  el('prev').setAttribute('aria-label','Previous sample');
+  el('next').setAttribute('aria-label','Next sample');
+  chooser.setAttribute('aria-label','Choose sample');
+}
+let current=0, cursor=[R,R,R], active=[], sites;
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const text=(node,value)=>node.textContent=value;
+function item(tag,parent,cls=''){const a=document.createElement(tag);a.className=cls;parent.appendChild(a);return a}
+function change(i){
+  current=Math.max(0,Math.min(rows.length-1,i));
+  chooser.selectedIndex=current;
+  const row=rows[current];
+  sites=bytes(row.strict);
+  el('prev').disabled=current===0;
+  el('next').disabled=current===rows.length-1;
+  text(el('headline'),examples?row.sample+' · '+row.n.toLocaleString('en-US')+' new surface positions':row.n+' review '+(row.n===1?'voxel':'voxels')+' across '+row.cells.length+' crops');
+  text(el('explain'),examples?'Group '+row.root+' · '+row.shown.toLocaleString('en-US')+' new surface positions in this '+S+'³ view. Turn on Review points to highlight additions in the middle panel.':'Group '+row.root+' · '+row.shown+' of '+row.n+' locations inside this '+S+'³ view. The cursor starts at a recorded disagreement.');
+  el('views').replaceChildren();
+  active=row.cells.map(c=>{
+    const box=item('article',el('views'));
+    text(item('h3',box),c.name);
+    text(item('div',box,'meta'),examples?c.detail:c.summary.foreground+' of '+c.summary.n+' observations labeled surface');
+    const frame=item('div',box,'mark');
+    const canvas=item('canvas',frame);canvas.width=S;canvas.height=S;
+    canvas.setAttribute('aria-label','Registered CT for '+c.name);
+    canvas.onclick=ev=>{
+      const b=canvas.getBoundingClientRect(), [h,w]=axes();
+      const p=(x,n)=>Math.max(0,Math.min(S-1,Math.floor(S*x/n)));
+      cursor[h]=p(ev.clientY-b.top,b.height);cursor[w]=p(ev.clientX-b.left,b.width);
+      el('cross').checked=true;draw();
+    };
+    return {info:c,ct:bytes(c.ct),mask:bytes(c.mask),ctx:canvas.getContext('2d'),frame,native:item('p',box),status:item('p',box)};
+  });
+  reset();
+}
+const axis=()=>Number(el('axis').value);
+const axes=()=>[0,1,2].filter(k=>k!==axis());
+const index=q=>(q[0]*S+q[1])*S+q[2];
+function reset(){cursor=[R,R,R];draw()}
+function draw(){
+  const row=rows[current], [h,w]=axes(), p=cursor.slice(), z=axis();
+  const alpha=Number(el('alpha').value)/100, contrast=Number(el('contrast').value);
+  const showUnknown=el('unknown').checked, showStrict=el('strict').checked;
+  el('slice').value=cursor[z];
+  text(el('position'),'Group ZYX  '+cursor.map((x,i)=>x+row.corner[i]).join(', '));
+  for (const panel of active){
+    const {ctx,ct,mask,info,frame}=panel;
+    const dest=ctx.createImageData(S,S), pix=dest.data;
+    for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+      p[h]=y;p[w]=x;
+      const j=index(p), label=mask[j], k=4*(y*S+x);
+      const v=Math.max(0,Math.min(255,128+contrast*(ct[j]-119)));
+      let color=null, a=alpha;
+      if(label===255){color=[30,50,54];a=1}
+      else if(sites[j]&&showStrict&&(!examples||info.transferred)){color=[255,52,104];a=Math.min(1,alpha*1.4)}
+      else if(label===1)color=[255,182,38];
+      else if(label===2&&showUnknown){color=[169,149,244];a*=.67}
+      for(let c=0;c<3;c++)pix[k+c]=color?color[c]*a+v*(1-a):v;
+      pix[k+3]=255;
+    }
+    ctx.putImageData(dest,0,0);
+    const here=index(cursor);
+    const xyz=info.axis.map((r,i)=>info.anchor[i]+r.reduce((s,k,j)=>s+k*(cursor[j]-R),0));
+    text(panel.native,'Local ZYX  '+xyz.join(', '));
+    text(panel.status,mask[here]===255?'Outside crop':'CT '+ct[here]+' · '+['Background','Surface','Unknown'][mask[here]]);
+    frame.style.setProperty('--h',(cursor[h]+.5)*100/S+'%');
+    frame.style.setProperty('--w',(cursor[w]+.5)*100/S+'%');
+    frame.style.setProperty('--cross',el('cross').checked?'block':'none');
+  }
+}
+rows.forEach((r,i)=>{const opt=item('option',chooser);text(opt,examples?r.sample:'Cluster '+(i+1)+' · '+r.n+' voxel'+(r.n===1?'':'s'))});
+text(el('total'),examples?rows.length+' source crops · one view per crop':rows.length+' clusters · '+rows.reduce((s,r)=>s+r.n,0)+' distinct voxels');
+el('slice').max=S-1;el('slice').oninput=()=>{cursor[axis()]=Number(el('slice').value);draw()};
+for(const k of ['axis','alpha','contrast','strict','cross','unknown'])el(k).oninput=draw;
+chooser.onchange=()=>change(chooser.selectedIndex);
+el('prev').onclick=()=>change(current-1);el('next').onclick=()=>change(current+1);el('reset').onclick=reset;
+document.addEventListener('keydown',ev=>{
+  if(['INPUT','SELECT'].includes(ev.target.tagName))return;
+  if(ev.key==='ArrowUp'||ev.key==='ArrowDown'){
+    ev.preventDefault();cursor[axis()]=Math.max(0,Math.min(S-1,cursor[axis()]+(ev.key==='ArrowUp'?1:-1)));draw();
+  }
+});
+change(0);
+</script>
+</html>
